@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_zerone-laboratories-rigel"
+version = "0.1.0"
+description = "RIGEL - Open Source AI Assistant & Multi-LLM Agentic Engine with MCP Server support"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "AGPL-3.0"}
+authors = [
+    {name = "Zerone Laboratories"}
+]
+keywords = ["mcp", "model-context-protocol", "ai", "assistant", "llm", "ollama", "groq"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "langchain>=0.3.25",
+    "langchain-core>=0.3.65",
+    "langchain-groq>=0.3.2",
+    "langchain-mcp-adapters>=0.1.7",
+    "langchain-ollama>=0.3.3",
+    "langchain-text-splitters>=0.3.8",
+    "langgraph>=0.4.8",
+    "langgraph-checkpoint>=2.1.0",
+    "langgraph-prebuilt>=0.2.2",
+    "langsmith>=0.3.45",
+    "groq>=0.28.0",
+    "ollama>=0.5.1",
+    "mcp>=1.9.4",
+    "fastmcp>=0.4.0",
+    "chromadb>=1.0.12",
+    "pypdf>=5.6.0",
+    "numpy",
+    "fastapi>=0.115.9",
+    "uvicorn>=0.34.3",
+    "starlette>=0.45.3",
+    "pydantic>=2.11.7",
+    "pydantic-core>=2.33.2",
+    "colorama>=0.4.6",
+    "rich>=14.0.0",
+    "python-dotenv>=1.1.0",
+    "PyYAML>=6.0.2",
+    "requests>=2.32.4",
+    "httpx>=0.28.1",
+    "typing_extensions>=4.14.0",
+    "SQLAlchemy>=2.0.41",
+    "packaging>=24.2",
+    "tqdm>=4.67.1",
+]
+
+[project.optional-dependencies]
+dbus = [
+    "pydbus>=0.6.0",
+    "PyGObject>=3.52.3",
+]
+voice = [
+    "openai-whisper",
+    "torch>=2.5.1",
+    "torchaudio",
+    "torchvision",
+]
+
+[project.scripts]
+rigel-mcp-server = "core.mcp.rigel_tools_server:main"
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/zerone-laboratories-rigel"
+Repository = "https://github.com/iflow-mcp/zerone-laboratories-rigel"
+Issues = "https://github.com/iflow-mcp/zerone-laboratories-rigel/issues"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*"]
+
+[tool.setuptools.package-data]
+"core.synthesis_assets" = ["*.onnx", "*.onnx.json"]

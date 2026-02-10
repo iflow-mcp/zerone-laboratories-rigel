@@ -1146,5 +1146,20 @@ def list_installed_packages(search_pattern: Optional[str] = None, include_system
 
 
 
+
+def main():
+    """Main entry point for the RIGEL MCP server."""
+    import sys
+    # Support both stdio and sse transport modes
+    transport = "stdio"  # Default to stdio for MCP client compatibility
+    if "--sse" in sys.argv or len(sys.argv) > 1:
+        # Check if transport is specified
+        for i, arg in enumerate(sys.argv):
+            if arg == "--transport" and i + 1 < len(sys.argv):
+                transport = sys.argv[i + 1]
+                break
+    mcp.run(transport=transport)
+
+
 if __name__ == "__main__":
-    mcp.run(transport="sse")
+    main()

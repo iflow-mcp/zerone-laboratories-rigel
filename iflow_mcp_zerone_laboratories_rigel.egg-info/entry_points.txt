@@ -1,0 +1,2 @@
+[console_scripts]
+rigel-mcp-server = core.mcp.rigel_tools_server:main
